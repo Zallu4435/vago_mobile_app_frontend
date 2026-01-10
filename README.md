@@ -1,50 +1,59 @@
-# Welcome to your Expo app 👋
+# Vago Mobile App — Frontend (Expo)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Simple React Native frontend built with Expo Router, Clerk auth, and Tailwind (NativeWind).
 
-## Get started
+## Requirements
 
-1. Install dependencies
+- Node.js 18+
+- npm 9+ (or pnpm/yarn)
+- Android Studio (for Android) / Xcode (for iOS) — optional
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Environment
 
-## Learn more
+The app reads these public env vars:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `EXPO_PUBLIC_API_URL` — Backend base URL (without `/api`)
+- `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` — Clerk publishable key
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+You can set them in `app.json` under `expo.extra` or export them in your shell before starting:
 
-## Join the community
+```bash
+export EXPO_PUBLIC_API_URL="https://your-backend.example.com"
+export EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY="pk_..."
+```
 
-Join our community of developers creating universal apps.
+If not provided, the API defaults to `https://vago-mobile-app-backend.onrender.com`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Run
+
+```bash
+npm start          # open Expo dev tools
+npm run android    # run on Android
+npm run ios        # run on iOS
+npm run web        # run on web
+```
+
+## Scripts
+
+- `start` — Start the Expo dev server
+- `android` / `ios` / `web` — Platform targets
+- `lint` — Run ESLint
+
+## Project Structure
+
+- `app/` — Routes and screens (Expo Router)
+- `components/` — Reusable UI components
+- `hooks/` — Data hooks (`useProfile`, `useSettings`, `useTransactions`)
+- `constants/` — `api.js`, colors, etc.
+- `assets/` — Images, fonts, styles
+
+## Notes
+
+- API base is computed in `constants/api.js` and appends `/api` automatically.
+- Authentication is powered by Clerk; app key is required to sign in.

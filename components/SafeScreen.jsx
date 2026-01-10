@@ -1,9 +1,11 @@
-import { View, Platform, StatusBar, KeyboardAvoidingView, ScrollView } from "react-native";
+import { View, Platform, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { COLORS } from "../constants/colors";
+import { styles } from "@/assets/styles/components/safe-screen.styles";
 
-const SafeScreen = ({ 
-  children, 
-  backgroundColor = "#FFFBF5", // Light warm background
+const SafeScreen = ({
+  children,
+  backgroundColor = COLORS.background,
   edges = ["top", "bottom"],
   style = {},
   keyboardAware = false,
@@ -29,7 +31,7 @@ const SafeScreen = ({
   // Render scrollable version
   if (scrollable) {
     return (
-      <View style={{ flex: 1, backgroundColor }}>
+      <View style={[styles.innerContainer, { backgroundColor }]}>
         <ScrollView
           style={[containerStyle, style]}
           contentContainerStyle={edgePadding}

@@ -18,53 +18,11 @@ import { useTransactions } from "../../hooks/useTransactions";
 import { useSettings } from "../../hooks/useSettings";
 import { TransactionCard } from "../../components/TransactionCard";
 import NoTransactionsFound from "../../components/NoTransactionsFound";
+import { styles } from "@/assets/styles/transactions.styles";
+import { useDebounce } from "../../hooks/useDebounce";
+import { getDateRangeStart, getDateRangeEnd, formatRelativePeriod } from "../../lib/utils";
 
-// Debounce hook
-const useDebounce = (value, delay) => {
-    const [debouncedValue, setDebouncedValue] = useState(value);
 
-    useEffect(() => {
-        const handler = setTimeout(() => {
-            setDebouncedValue(value);
-        }, delay);
-
-        return () => {
-            clearTimeout(handler);
-        };
-    }, [value, delay]);
-
-    return debouncedValue;
-};
-
-// Helper functions for date ranges
-const getDateRangeStart = (range) => {
-    const now = new Date();
-    switch (range) {
-        case "week":
-            const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-            return weekAgo.toISOString().slice(0, 10);
-        case "month":
-            return new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
-        case "year":
-            return new Date(now.getFullYear(), 0, 1).toISOString().slice(0, 10);
-        case "all":
-        default:
-            return null;
-    }
-};
-
-const getDateRangeEnd = (range) => {
-    const now = new Date();
-    switch (range) {
-        case "week":
-        case "month":
-        case "year":
-            return now.toISOString().slice(0, 10);
-        case "all":
-        default:
-            return null;
-    }
-};
 
 export default function TransactionsPage() {
     const router = useRouter();
@@ -77,14 +35,14 @@ export default function TransactionsPage() {
     const [statusFilter, setStatusFilter] = useState("");
     const [dateRange, setDateRange] = useState("month");
     const [sort, setSort] = useState("latest");
-    
+
     // Applied filter states (for actual API calls)
     const [appliedSearchQuery, setAppliedSearchQuery] = useState("");
     const [appliedTypeFilter, setAppliedTypeFilter] = useState("");
     const [appliedStatusFilter, setAppliedStatusFilter] = useState("");
     const [appliedDateRange, setAppliedDateRange] = useState("month");
     const [appliedSort, setAppliedSort] = useState("latest");
-    
+
     const [pagination, setPagination] = useState({ page: 1, limit: 20 });
     const [refreshing, setRefreshing] = useState(false);
     const [showFilterModal, setShowFilterModal] = useState(false);
@@ -92,11 +50,11 @@ export default function TransactionsPage() {
 
     // Debounced search query (500ms delay)
     const debouncedSearchQuery = useDebounce(searchQuery, 500);
-    
+
     // Make search bar live-update appliedSearchQuery, reset to first page
     useEffect(() => {
-      setAppliedSearchQuery(debouncedSearchQuery);
-      setPagination({ page: 1, limit: 20 });
+        setAppliedSearchQuery(debouncedSearchQuery);
+        setPagination({ page: 1, limit: 20 });
     }, [debouncedSearchQuery]);
 
     const {
@@ -166,7 +124,7 @@ export default function TransactionsPage() {
         setDateRange("month");
         setSort("latest");
         setPagination({ page: 1, limit: 20 });
-        
+
         // Also clear applied filters
         setAppliedSearchQuery("");
         setAppliedTypeFilter("");
@@ -179,14 +137,14 @@ export default function TransactionsPage() {
         setIsApplyingFilters(true);
         setShowFilterModal(false);
         setPagination({ page: 1, limit: 20 });
-        
+
         // Apply the current filter selections to the applied filters
         setAppliedSearchQuery(searchQuery);
         setAppliedTypeFilter(typeFilter);
         setAppliedStatusFilter(statusFilter);
         setAppliedDateRange(dateRange);
         setAppliedSort(sort);
-        
+
         try {
             await loadData();
         } catch (error) {
@@ -426,7 +384,7 @@ export default function TransactionsPage() {
                                                 styles.filterOptionText,
                                                 dateRange === range && styles.filterOptionTextActive
                                             ]}>
-                                                {range === "all" ? "All Time" : range.charAt(0).toUpperCase() + range.slice(1)}
+                                                {formatRelativePeriod(range)}
                                             </Text>
                                             {dateRange === range && (
                                                 <Ionicons name="checkmark" size={20} color="#FFF" />
@@ -641,431 +599,3 @@ export default function TransactionsPage() {
         </View>
     );
 }
-
-const styles = {
-    container: {
-        flex: 1,
-        backgroundColor: "#FFFBF5",
-    },
-
-    // Header
-    header: {
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        paddingHorizontal: 16,
-        paddingTop: 15,
-        paddingBottom: 16,
-        backgroundColor: "#FFFFFF",
-        borderBottomLeftRadius: 24,
-        borderBottomRightRadius: 24,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 8,
-        elevation: 4,
-    },
-
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: "#FFF9F0",
-        justifyContent: "center",
-        alignItems: "center",
-    },
-
-    headerCenter: {
-        flex: 1,
-        alignItems: "center",
-    },
-
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: "700",
-        color: "#4E342E",
-        letterSpacing: 0.3,
-    },
-
-    headerSubtitle: {
-        fontSize: 12,
-        fontWeight: "500",
-        color: "#8D6E63",
-        marginTop: 2,
-    },
-
-    filterHeaderButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: "#FFF3E0",
-        justifyContent: "center",
-        alignItems: "center",
-        position: "relative",
-    },
-
-    filterBadge: {
-        position: "absolute",
-        top: -4,
-        right: -4,
-        backgroundColor: "#EF4444",
-        width: 20,
-        height: 20,
-        borderRadius: 10,
-        justifyContent: "center",
-        alignItems: "center",
-        borderWidth: 2,
-        borderColor: "#FFF",
-    },
-
-    filterBadgeText: {
-        color: "#FFF",
-        fontSize: 10,
-        fontWeight: "700",
-    },
-
-    // Search
-    searchContainer: {
-        paddingHorizontal: 16,
-        paddingTop: 12,
-        paddingBottom: 12,
-    },
-
-    searchInputContainer: {
-        flexDirection: "row",
-        alignItems: "center",
-        backgroundColor: "#FFFFFF",
-        borderRadius: 14,
-        paddingHorizontal: 14,
-        height: 46,
-        borderWidth: 1.5,
-        borderColor: "#FFE0B2",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.03,
-        shadowRadius: 4,
-        elevation: 1,
-    },
-
-    searchInput: {
-        flex: 1,
-        fontSize: 14,
-        fontWeight: "500",
-        color: "#4E342E",
-        marginLeft: 10,
-    },
-
-    // Active Filters
-    activeFiltersContainer: {
-        paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#FFE0B2",
-    },
-
-    activeFiltersContent: {
-        paddingHorizontal: 16,
-        gap: 8,
-    },
-
-    activeFilterChip: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 6,
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        borderRadius: 12,
-        backgroundColor: "#FFF3E0",
-        borderWidth: 1,
-        borderColor: "#FFE0B2",
-    },
-
-    activeFilterText: {
-        fontSize: 12,
-        fontWeight: "600",
-        color: "#FF9800",
-    },
-
-    clearAllButton: {
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        borderRadius: 12,
-        backgroundColor: "#FEE2E2",
-        borderWidth: 1,
-        borderColor: "#FECACA",
-    },
-
-    clearAllText: {
-        fontSize: 12,
-        fontWeight: "600",
-        color: "#EF4444",
-    },
-
-    // Count
-    countContainer: {
-        paddingHorizontal: 16,
-        paddingVertical: 8,
-        alignItems: "center",
-    },
-
-    countText: {
-        fontSize: 12,
-        fontWeight: "500",
-        color: "#A1887F",
-    },
-
-    // List
-    listContent: {
-        paddingHorizontal: 16,
-        paddingTop: 8,
-        paddingBottom: 20,
-    },
-
-    // Load More
-    loadMoreContainer: {
-        paddingVertical: 16,
-        alignItems: "center",
-    },
-
-    loadMoreButton: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 6,
-        paddingHorizontal: 16,
-        paddingVertical: 10,
-        borderRadius: 16,
-        backgroundColor: "#FFF3E0",
-        borderWidth: 1.5,
-        borderColor: "#FFE0B2",
-    },
-
-    loadMoreText: {
-        fontSize: 13,
-        fontWeight: "600",
-        color: "#FF9800",
-    },
-
-    // Floating Filter Button
-    floatingFilterButton: {
-        position: "absolute",
-        right: 20,
-        bottom: 20,
-        width: 56,
-        height: 56,
-        borderRadius: 28,
-        backgroundColor: "#FF9800",
-        justifyContent: "center",
-        alignItems: "center",
-        shadowColor: "#FF9800",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.4,
-        shadowRadius: 12,
-        elevation: 8,
-    },
-
-    floatingFilterBadge: {
-        position: "absolute",
-        top: -4,
-        right: -4,
-        backgroundColor: "#EF4444",
-        width: 24,
-        height: 24,
-        borderRadius: 12,
-        justifyContent: "center",
-        alignItems: "center",
-        borderWidth: 3,
-        borderColor: "#FF9800",
-    },
-
-    floatingFilterBadgeText: {
-        color: "#FFF",
-        fontSize: 11,
-        fontWeight: "700",
-    },
-
-    // Modal
-    modalOverlay: {
-        flex: 1,
-        justifyContent: "flex-end",
-    },
-
-    modalBackdrop: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
-    },
-
-    modalContent: {
-        backgroundColor: "#FFFFFF",
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        maxHeight: "90%",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: -4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 12,
-        elevation: 8,
-    },
-
-    modalHeader: {
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        paddingHorizontal: 20,
-        paddingTop: 20,
-        paddingBottom: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: "#FFE0B2",
-    },
-
-    modalTitle: {
-        fontSize: 20,
-        fontWeight: "700",
-        color: "#4E342E",
-    },
-
-    modalScroll: {
-        maxHeight: 500,
-    },
-
-    filterSection: {
-        paddingHorizontal: 20,
-        paddingVertical: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: "#FFE0B2",
-    },
-
-    filterLabel: {
-        fontSize: 13,
-        fontWeight: "700",
-        color: "#8D6E63",
-        marginBottom: 12,
-        textTransform: "uppercase",
-        letterSpacing: 0.5,
-    },
-
-    filterOptions: {
-        gap: 8,
-    },
-
-    filterOption: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        paddingHorizontal: 16,
-        paddingVertical: 14,
-        borderRadius: 14,
-        backgroundColor: "#FFFBF5",
-        borderWidth: 1.5,
-        borderColor: "#FFE0B2",
-    },
-
-    filterOptionActive: {
-        backgroundColor: "#FF9800",
-        borderColor: "#FF9800",
-    },
-
-    filterOptionExpense: {
-        backgroundColor: "#EF4444",
-        borderColor: "#EF4444",
-    },
-
-    filterOptionIncome: {
-        backgroundColor: "#22C55E",
-        borderColor: "#22C55E",
-    },
-
-    filterOptionCompleted: {
-        backgroundColor: "#22C55E",
-        borderColor: "#22C55E",
-    },
-
-    filterOptionPending: {
-        backgroundColor: "#F59E0B",
-        borderColor: "#F59E0B",
-    },
-
-    filterOptionText: {
-        flex: 1,
-        fontSize: 14,
-        fontWeight: "600",
-        color: "#4E342E",
-    },
-
-    filterOptionTextActive: {
-        color: "#FFFFFF",
-    },
-
-    modalActions: {
-        flexDirection: "row",
-        gap: 12,
-        paddingHorizontal: 20,
-        paddingVertical: 16,
-        borderTopWidth: 1,
-        borderTopColor: "#FFE0B2",
-    },
-
-    clearButton: {
-        flex: 1,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 6,
-        paddingVertical: 14,
-        borderRadius: 16,
-        backgroundColor: "#FFF9F0",
-        borderWidth: 1.5,
-        borderColor: "#FFE0B2",
-    },
-
-    clearButtonText: {
-        fontSize: 14,
-        fontWeight: "700",
-        color: "#8D6E63",
-    },
-
-    applyButton: {
-        flex: 2,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        paddingVertical: 14,
-        borderRadius: 16,
-        backgroundColor: "#FF9800",
-        shadowColor: "#FF9800",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 4,
-    },
-
-    applyButtonDisabled: {
-        backgroundColor: "#BDBDBD",
-        shadowColor: "#BDBDBD",
-        shadowOpacity: 0.2,
-    },
-
-    applyButtonText: {
-        fontSize: 14,
-        fontWeight: "700",
-        color: "#FFFFFF",
-    },
-
-    // Loading Styles
-    loadingContainer: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        paddingVertical: 60,
-    },
-
-    loadingText: {
-        fontSize: 16,
-        fontWeight: "500",
-        color: "#8D6E63",
-        marginTop: 16,
-    },
-};

@@ -4,11 +4,12 @@ import { Text, TextInput, TouchableOpacity, View, Image, ActivityIndicator } fro
 import { useState } from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { Ionicons } from "@expo/vector-icons";
+import { styles } from "@/assets/styles/auth.styles";
 
 export default function Page() {
   const { signIn, setActive, isLoaded } = useSignIn();
   const router = useRouter();
-  
+
   const [emailAddress, setEmailAddress] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -84,7 +85,7 @@ export default function Page() {
               <Ionicons name="alert-circle" size={18} color="#EF4444" />
               <Text style={styles.errorText}>{error}</Text>
             </View>
-            <TouchableOpacity 
+            <TouchableOpacity
               onPress={() => setError("")}
               style={styles.errorClose}
             >
@@ -132,22 +133,22 @@ export default function Page() {
                 onChangeText={setPassword}
                 editable={!isLoading}
               />
-              <TouchableOpacity 
+              <TouchableOpacity
                 onPress={() => setShowPassword(!showPassword)}
                 style={styles.eyeButton}
               >
-                <Ionicons 
-                  name={showPassword ? "eye-outline" : "eye-off-outline"} 
-                  size={20} 
-                  color="#8D6E63" 
+                <Ionicons
+                  name={showPassword ? "eye-outline" : "eye-off-outline"}
+                  size={20}
+                  color="#8D6E63"
                 />
               </TouchableOpacity>
             </View>
           </View>
 
           {/* Sign In Button */}
-          <TouchableOpacity 
-            style={[styles.signInButton, isLoading && styles.signInButtonDisabled]} 
+          <TouchableOpacity
+            style={[styles.signInButton, isLoading && styles.signInButtonDisabled]}
             onPress={onSignInPress}
             disabled={isLoading}
             activeOpacity={0.8}
@@ -197,247 +198,4 @@ export default function Page() {
   );
 }
 
-const styles = {
-  scrollView: {
-    flex: 1,
-    backgroundColor: "#FFFBF5",
-  },
 
-  scrollContent: {
-    flexGrow: 1,
-  },
-
-  container: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingVertical: 32,
-    justifyContent: "center",
-  },
-
-  // Header Section
-  headerSection: {
-    alignItems: "center",
-    marginBottom: 32,
-  },
-
-  logoContainer: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: "#FFF3E0",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-    shadowColor: "#FF9800",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
-    borderWidth: 3,
-    borderColor: "#FFE0B2",
-  },
-
-  title: {
-    fontSize: 28,
-    fontWeight: "800",
-    color: "#4E342E",
-    marginBottom: 6,
-    letterSpacing: -0.5,
-  },
-
-  subtitle: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: "#8D6E63",
-    textAlign: "center",
-    lineHeight: 20,
-  },
-
-  // Error Box
-  errorBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: "#FEF2F2",
-    borderWidth: 1,
-    borderColor: "#FEE2E2",
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 20,
-  },
-
-  errorContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    flex: 1,
-  },
-
-  errorText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#EF4444",
-    flex: 1,
-  },
-
-  errorClose: {
-    padding: 4,
-  },
-
-  // Form Container
-  formContainer: {
-    marginBottom: 28,
-  },
-
-  inputGroup: {
-    marginBottom: 16,
-  },
-
-  inputLabel: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#6D4C41",
-    marginBottom: 8,
-    letterSpacing: 0.2,
-  },
-
-  labelRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
-  },
-
-  forgotText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#FF9800",
-  },
-
-  inputContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    height: 50,
-    borderWidth: 1.5,
-    borderColor: "#FFE0B2",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-
-  inputContainerError: {
-    borderColor: "#FEE2E2",
-    backgroundColor: "#FEF2F2",
-  },
-
-  input: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: "500",
-    color: "#4E342E",
-    marginLeft: 10,
-  },
-
-  eyeButton: {
-    padding: 4,
-    marginLeft: 6,
-  },
-
-  // Sign In Button
-  signInButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    backgroundColor: "#FF9800",
-    paddingVertical: 14,
-    borderRadius: 14,
-    marginTop: 6,
-    shadowColor: "#FF9800",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-
-  signInButtonDisabled: {
-    opacity: 0.6,
-  },
-
-  signInButtonText: {
-    fontSize: 15,
-    fontWeight: "700",
-    color: "#FFFFFF",
-    letterSpacing: 0.3,
-  },
-
-  // Divider
-  divider: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginVertical: 24,
-  },
-
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: "#FFE0B2",
-  },
-
-  dividerText: {
-    fontSize: 12,
-    fontWeight: "500",
-    color: "#A1887F",
-    marginHorizontal: 14,
-  },
-
-  // Social Buttons
-  socialButtons: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 12,
-  },
-
-  socialButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 1.5,
-    borderColor: "#FFE0B2",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-
-  // Footer
-  footer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 6,
-    marginTop: 16,
-  },
-
-  footerText: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: "#8D6E63",
-  },
-
-  linkText: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: "#FF9800",
-    letterSpacing: 0.2,
-  },
-};

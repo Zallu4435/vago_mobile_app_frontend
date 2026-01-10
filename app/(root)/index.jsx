@@ -14,33 +14,9 @@ import { useProfile } from "../../hooks/useProfile";
 import { TransactionCard } from "../../components/TransactionCard";
 import NoTransactionsFound from "../../components/NoTransactionsFound";
 import { API_URL } from "../../constants/api";
+import { COLORS } from "../../constants/colors";
+import { getFirstDayOfMonthISO, getLastDayOfMonthISO } from "../../lib/utils";
 
-// Helper functions for date ranges
-const getDateRangeStart = (range) => {
-  const now = new Date();
-  switch (range) {
-    case "week":
-      const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-      return weekAgo.toISOString().slice(0, 10);
-    case "month":
-      return new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
-    case "all":
-    default:
-      return null;
-  }
-};
-
-const getDateRangeEnd = (range) => {
-  const now = new Date();
-  switch (range) {
-    case "week":
-    case "month":
-      return now.toISOString().slice(0, 10);
-    case "all":
-    default:
-      return null;
-  }
-};
 
 export default function Page() {
   const { user } = useUser();
@@ -53,8 +29,8 @@ export default function Page() {
   // Simplified home page - only show recent transactions
   const { transactions, summary, isLoading, loadData, deleteTransaction, updateTransaction } = useTransactions(
     user.id,
-    { 
-      status: showPendingOnly ? "pending" : "", 
+    {
+      status: showPendingOnly ? "pending" : "",
       sort: "latest"
     },
     { page: 1, limit: 15 } // Only show 15 most recent
@@ -127,7 +103,7 @@ export default function Page() {
           {/* RIGHT: Profile + Settings + Logout */}
           <View style={styles.headerRight}>
             <TouchableOpacity style={styles.iconButton} onPress={() => router.push("/settings")}>
-              <Ionicons name="settings-outline" size={24} color="#6B7280" />
+              <Ionicons name="settings-outline" size={24} color={COLORS.textSecondary} />
             </TouchableOpacity>
             <SignOutButton />
           </View>
@@ -138,26 +114,25 @@ export default function Page() {
         <View style={styles.actionButtonsContainer}>
           <View style={styles.actionButtonsTopRow}>
             <TouchableOpacity style={styles.primaryActionButton} onPress={() => router.push("/create")}>
-              <Ionicons name="add-circle" size={20} color="#FFF" />
+              <Ionicons name="add-circle" size={20} color={COLORS.white} />
               <Text style={styles.actionButtonText}>Add Transaction</Text>
             </TouchableOpacity>
           </View>
 
           <View style={styles.actionButtonsBottomRow}>
             <TouchableOpacity style={styles.secondaryActionButton} onPress={() => router.push("/recurring")}>
-              <Ionicons name="repeat-outline" size={20} color="#6366F1" />
+              <Ionicons name="repeat-outline" size={20} color={COLORS.primary} />
               <Text style={styles.secondaryActionButtonText}>Recurring</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.secondaryActionButton} onPress={() => router.push("/reports")}>
-              <Ionicons name="analytics-outline" size={20} color="#6366F1" />
+              <Ionicons name="analytics-outline" size={20} color={COLORS.primary} />
               <Text style={styles.secondaryActionButtonText}>Reports</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.secondaryActionButton}
               onPress={async () => {
-                const now = new Date();
-                const start = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
-                const end = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().slice(0, 10);
+                const start = getFirstDayOfMonthISO();
+                const end = getLastDayOfMonthISO();
                 const url = `${API_URL}/reports/export/${user.id}?startDate=${start}&endDate=${end}`;
                 try {
                   await Linking.openURL(url);
@@ -166,7 +141,7 @@ export default function Page() {
                 }
               }}
             >
-              <Ionicons name="download-outline" size={20} color="#6366F1" />
+              <Ionicons name="download-outline" size={20} color={COLORS.primary} />
               <Text style={styles.secondaryActionButtonText}>Export</Text>
             </TouchableOpacity>
           </View>
@@ -193,7 +168,7 @@ export default function Page() {
                   style={[styles.toggleButton, showPendingOnly && styles.toggleButtonActive]}
                   onPress={() => setShowPendingOnly((v) => !v)}
                 >
-                  <Ionicons name="time-outline" size={18} color={showPendingOnly ? "#FFF" : "#6B7280"} />
+                  <Ionicons name="time-outline" size={18} color={showPendingOnly ? COLORS.white : COLORS.textSecondary} />
                   <Text style={[styles.toggleButtonText, showPendingOnly && styles.toggleButtonTextActive]}>
                     {showPendingOnly ? "Show All" : "Pending Only"}
                   </Text>
@@ -202,23 +177,23 @@ export default function Page() {
                   style={styles.viewAllButton}
                   onPress={() => router.push("/transactions")}
                 >
-                  <Ionicons name="list-outline" size={18} color="#6366F1" />
+                  <Ionicons name="list-outline" size={18} color={COLORS.primary} />
                   <Text style={styles.viewAllText}>View All</Text>
                 </TouchableOpacity>
               </View>
             </View>
           </>
         }
-            renderItem={({ item }) => (
-              <TransactionCard
-                item={item}
-                onDelete={handleDelete}
-                onComplete={() => handleMarkCompleted(item)}
-                onCancel={() => handleCancel(item)}
-                currencySymbol={settings?.currency || "₹"}
-                showActions={true}
-              />
-            )}
+        renderItem={({ item }) => (
+          <TransactionCard
+            item={item}
+            onDelete={handleDelete}
+            onComplete={() => handleMarkCompleted(item)}
+            onCancel={() => handleCancel(item)}
+            currencySymbol={settings?.currency || "₹"}
+            showActions={true}
+          />
+        )}
         ListEmptyComponent={<NoTransactionsFound />}
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}

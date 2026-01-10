@@ -1,21 +1,22 @@
 import { StyleSheet } from "react-native";
+import { COLORS } from "../../constants/colors";
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFBF5", // Very light warm tint
+    backgroundColor: COLORS.background, // Very light warm tint
   },
 
   // ============================================
   // STICKY HEADER
   // ============================================
   stickyHeader: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: COLORS.white,
     paddingTop: 15,
     paddingHorizontal: 20,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#FEF3E2", // Light orange tint
+    borderBottomColor: COLORS.primaryFaint, // Light orange tint
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
@@ -43,23 +44,23 @@ export const styles = StyleSheet.create({
     borderRadius: 22, // Changed from 24
     marginRight: 10, // Changed from 12
     borderWidth: 2,
-    borderColor: "#FFB74D",
+    borderColor: COLORS.primary,
   },
 
   avatarPlaceholder: {
     width: 44, // Changed from 48
     height: 44, // Changed from 48
     borderRadius: 22, // Changed from 24
-    backgroundColor: "#FFB74D",
+    backgroundColor: COLORS.primary,
     justifyContent: "center",
     alignItems: "center",
     marginRight: 10, // Changed from 12
     borderWidth: 2,
-    borderColor: "#FFCC80",
+    borderColor: COLORS.primaryLight,
   },
 
   avatarText: {
-    color: "#FFFFFF",
+    color: COLORS.white,
     fontSize: 18,
     fontWeight: "700",
   },
@@ -71,7 +72,7 @@ export const styles = StyleSheet.create({
 
   welcomeLabel: {
     fontSize: 12,
-    color: "#8D6E63", // Warm brown-gray
+    color: COLORS.textSecondary, // Warm brown-gray
     fontWeight: "500",
     marginBottom: 2,
   },
@@ -79,7 +80,7 @@ export const styles = StyleSheet.create({
   userName: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#4E342E", // Dark warm brown
+    color: COLORS.textPrimary, // Dark warm brown
   },
 
   // RIGHT SIDE
@@ -94,7 +95,7 @@ export const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#FFF9F0", // Very light warm tint
+    backgroundColor: COLORS.background, // Very light warm tint
     justifyContent: "center",
     alignItems: "center",
   },
@@ -115,11 +116,11 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FF9800",
+    backgroundColor: COLORS.primary,
     paddingVertical: 12, // Changed from 14
     borderRadius: 14, // Changed from 12
     gap: 6, // Changed from 8
-    shadowColor: "#FF9800",
+    shadowColor: COLORS.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -127,7 +128,7 @@ export const styles = StyleSheet.create({
   },
 
   actionButtonText: {
-    color: "#FFFFFF",
+    color: COLORS.white,
     fontSize: 14, // Changed from 15
     fontWeight: "600",
   },
@@ -142,18 +143,18 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FFF3E0",
+    backgroundColor: COLORS.primaryFaint,
     paddingVertical: 10, // Changed from 12
     paddingHorizontal: 4, // Added
     borderRadius: 14, // Changed from 12
     gap: 4, // Changed from 6
     borderWidth: 1,
-    borderColor: "#FFE0B2",
+    borderColor: COLORS.primaryLight,
     minWidth: 0, // Added
   },
 
   secondaryActionButtonText: {
-    color: "#F57C00",
+    color: COLORS.primaryDark,
     fontSize: 11, // Changed from 13
     fontWeight: "600",
     flexShrink: 1, // Added
@@ -187,7 +188,7 @@ export const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18, // Changed from 20
     fontWeight: "700",
-    color: "#4E342E",
+    color: COLORS.textPrimary,
     marginBottom: 10, // Added
   },
 
@@ -205,24 +206,24 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12, // Changed from 14
     paddingVertical: 8,
     borderRadius: 16, // Changed from 20
-    backgroundColor: "#FFF9F0",
+    backgroundColor: COLORS.background,
     borderWidth: 1,
-    borderColor: "#FFE0B2",
+    borderColor: COLORS.primaryLight,
   },
 
   toggleButtonActive: {
-    backgroundColor: "#FFB74D", // Soft orange
-    borderColor: "#FFB74D",
+    backgroundColor: COLORS.primary, // Soft orange
+    borderColor: COLORS.primary,
   },
 
   toggleButtonText: {
     fontSize: 12, // Changed from 13
     fontWeight: "600",
-    color: "#8D6E63",
+    color: COLORS.textSecondary,
   },
 
   toggleButtonTextActive: {
-    color: "#FFFFFF",
+    color: COLORS.white,
   },
 
   viewAllButton: {
@@ -232,15 +233,15 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 16,
-    backgroundColor: "#FFF9F0", // Changed from #EEF2FF
+    backgroundColor: COLORS.cardSecondary, // Changed from #EEF2FF
     borderWidth: 1.5, // Changed from 1.5
-    borderColor: "#FFE0B2", // Changed from #C7D2FE
+    borderColor: COLORS.inputBorder, // Changed from #C7D2FE
   },
 
   viewAllText: {
     fontSize: 12, // Changed from 13
     fontWeight: "600",
-    color: "#FF9800", // Changed from #6366F1
+    color: COLORS.primary, // Changed from #6366F1
   },
 
   // ============================================
@@ -260,29 +261,29 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: "#FEF2F2",
+    backgroundColor: COLORS.errorBg,
     borderWidth: 1.5,
-    borderColor: "#FEE2E2",
+    borderColor: COLORS.errorBg,
   },
 
   filterChipExpense: {
-    backgroundColor: "#EF4444",
-    borderColor: "#EF4444",
+    backgroundColor: COLORS.error,
+    borderColor: COLORS.error,
   },
 
   filterChipIncome: {
-    backgroundColor: "#22C55E",
-    borderColor: "#22C55E",
+    backgroundColor: COLORS.success,
+    borderColor: COLORS.success,
   },
 
   filterChipText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#EF4444",
+    color: COLORS.error,
   },
 
   filterChipTextActive: {
-    color: "#FFFFFF",
+    color: COLORS.white,
   },
 
   sortChip: {
@@ -292,16 +293,16 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: "#FFF9E6", // Light yellow background
+    backgroundColor: COLORS.warningBg, // Light yellow background
     borderWidth: 1.5,
-    borderColor: "#FFE082", // Yellow border
+    borderColor: COLORS.warningBorder, // Yellow border
     marginLeft: "auto",
   },
 
   sortChipText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#F57F17", // Dark yellow-orange text
+    color: COLORS.warningText, // Dark yellow-orange text
   },
 
   // Date Filter Styles
@@ -316,7 +317,7 @@ export const styles = StyleSheet.create({
   dateFilterLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#8D6E63",
+    color: COLORS.textSecondary,
     marginRight: 4,
   },
 
@@ -324,24 +325,24 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 16,
-    backgroundColor: "#FFFBF5",
+    backgroundColor: COLORS.background,
     borderWidth: 1.5,
-    borderColor: "#FFE0B2",
+    borderColor: COLORS.primaryLight,
   },
 
   dateFilterChipActive: {
-    backgroundColor: "#FF9800",
-    borderColor: "#FF9800",
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
   },
 
   dateFilterText: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#8D6E63",
+    color: COLORS.textSecondary,
   },
 
   dateFilterTextActive: {
-    color: "#FFFFFF",
+    color: COLORS.white,
   },
 
   // Count Row
@@ -353,7 +354,7 @@ export const styles = StyleSheet.create({
   countText: {
     fontSize: 12,
     fontWeight: "500",
-    color: "#A1887F",
+    color: COLORS.textMuted,
     textAlign: "center",
   },
 
@@ -370,14 +371,14 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 20,
-    backgroundColor: "#FFF9E6",
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1.5,
-    borderColor: "#FFE082",
+    borderColor: COLORS.warningBorder,
   },
 
   loadMoreText: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#F57F17",
+    color: COLORS.warningText,
   },
 });

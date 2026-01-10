@@ -1,12 +1,14 @@
 import { View, ActivityIndicator, Text, Animated } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useEffect, useRef } from "react";
+import { useRef, useEffect } from "react";
+import { COLORS } from "../constants/colors";
+import { styles } from "@/assets/styles/components/page-loader.styles";
 
-const PageLoader = ({ 
-  message = "Loading...", 
+const PageLoader = ({
+  message = "Loading...",
   variant = "default",
   showDots = true,
-  showLogo = false 
+  showLogo = false
 }) => {
   // Animated values for pulsing dots
   const dot1Opacity = useRef(new Animated.Value(0.3)).current;
@@ -51,16 +53,16 @@ const PageLoader = ({
         {(variant === "branded" || showLogo) && (
           <View style={styles.logoContainer}>
             <View style={styles.logoInner}>
-              <Ionicons name="wallet" size={48} color="#FF9800" />
+              <Ionicons name="wallet" size={48} color={COLORS.primary} />
             </View>
           </View>
         )}
 
         {/* Spinner */}
-        <ActivityIndicator 
-          size="large" 
-          color="#FF9800" 
-          style={styles.spinner} 
+        <ActivityIndicator
+          size="large"
+          color={COLORS.primary}
+          style={styles.spinner}
         />
 
         {/* Loading Text */}
@@ -69,95 +71,29 @@ const PageLoader = ({
         {/* Animated Dots */}
         {showDots && (
           <View style={styles.dotsContainer}>
-            <Animated.View 
+            <Animated.View
               style={[
-                styles.dot, 
+                styles.dot,
                 { opacity: dot1Opacity }
-              ]} 
+              ]}
             />
-            <Animated.View 
+            <Animated.View
               style={[
-                styles.dot, 
+                styles.dot,
                 { opacity: dot2Opacity }
-              ]} 
+              ]}
             />
-            <Animated.View 
+            <Animated.View
               style={[
-                styles.dot, 
+                styles.dot,
                 { opacity: dot3Opacity }
-              ]} 
+              ]}
             />
           </View>
         )}
       </View>
     </View>
   );
-};
-
-const styles = {
-  container: {
-    flex: 1,
-    backgroundColor: "#FFFBF5",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-
-  content: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  logoContainer: {
-    width: 104,
-    height: 104,
-    borderRadius: 52,
-    backgroundColor: "#FFF3E0",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 28,
-    shadowColor: "#FF9800",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    elevation: 8,
-  },
-
-  logoInner: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  spinner: {
-    marginBottom: 18,
-  },
-
-  loadingText: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#8D6E63",
-    letterSpacing: 0.3,
-    marginBottom: 20,
-    textAlign: "center",
-  },
-
-  dotsContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-  },
-
-  dot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: "#FF9800",
-  },
 };
 
 export default PageLoader;

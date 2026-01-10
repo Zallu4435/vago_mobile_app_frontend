@@ -1,0 +1,65 @@
+import { StyleSheet } from "react-native";
+import { COLORS } from "../../../constants/colors";
+
+export const styles = StyleSheet.create({
+    categoryGrid: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 10,
+    },
+    categoryCard: {
+        width: "31%",
+        aspectRatio: 1,
+        backgroundColor: COLORS.white,
+        borderRadius: 14,
+        padding: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        borderWidth: 1.5,
+        borderColor: COLORS.inputBorder,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.03,
+        shadowRadius: 4,
+        elevation: 1,
+        position: "relative",
+    },
+    categoryCardActive: {
+        borderColor: COLORS.primary,
+        shadowColor: COLORS.primary,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 8,
+        elevation: 4,
+    },
+    categoryIconContainer: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        justifyContent: "center",
+        alignItems: "center",
+        marginBottom: 6,
+    },
+    categoryName: {
+        fontSize: 10,
+        fontWeight: "600",
+        color: COLORS.textSecondary,
+        textAlign: "center",
+        letterSpacing: 0.2,
+        lineHeight: 13,
+    },
+    categoryNameActive: {
+        color: COLORS.textPrimary,
+        fontWeight: "700",
+    },
+    categoryCheckmark: {
+        position: "absolute",
+        top: 6,
+        right: 6,
+        width: 18,
+        height: 18,
+        borderRadius: 9,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+});

@@ -10,7 +10,12 @@ import { useEffect } from "react";
 import * as SplashScreen from "expo-splash-screen";
 import { useUser } from "@clerk/clerk-expo";
 import { useSettings } from "../hooks/useSettings";
-import { THEMES } from "../constants/colors";
+import { THEMES, COLORS } from "../constants/colors";
+import { styles } from "@/assets/styles/root-layout.styles";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -35,7 +40,7 @@ export default function RootLayout() {
       <SafeScreen>
         <View style={styles.errorContainer}>
           <View style={styles.errorIcon}>
-            <Ionicons name="warning" size={48} color="#EF4444" />
+            <Ionicons name="warning" size={48} color={COLORS.error} />
           </View>
           <Text style={styles.errorTitle}>Configuration Error</Text>
           <Text style={styles.errorMessage}>
@@ -49,7 +54,9 @@ export default function RootLayout() {
 
   return (
     <ClerkProvider tokenCache={tokenCache} publishableKey={publishableKey}>
-      <AppShell />
+      <QueryClientProvider client={queryClient}>
+        <AppShell />
+      </QueryClientProvider>
     </ClerkProvider>
   );
 }
@@ -62,10 +69,10 @@ function AppShell() {
     settings?.theme === 'light'
       ? THEMES.light
       : settings?.theme === 'dark'
-      ? THEMES.dark
-      : scheme === 'dark'
-      ? THEMES.dark
-      : THEMES.light;
+        ? THEMES.dark
+        : scheme === 'dark'
+          ? THEMES.dark
+          : THEMES.light;
 
   return (
     <SafeScreen>
@@ -109,102 +116,4 @@ function AppShell() {
   );
 }
 
-const styles = {
-  // Loading Container
-  loadingContainer: {
-    flex: 1,
-    backgroundColor: "#F8FAFC",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
 
-  loadingContent: {
-    alignItems: "center",
-    marginBottom: 100,
-  },
-
-  logoContainer: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: "#EEF2FF",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 32,
-    shadowColor: "#6366F1",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    elevation: 8,
-  },
-
-  spinner: {
-    marginBottom: 20,
-  },
-
-  loadingText: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#64748B",
-    letterSpacing: 0.3,
-  },
-
-  brandingContainer: {
-    position: "absolute",
-    bottom: 60,
-    alignItems: "center",
-  },
-
-  appName: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#0F172A",
-    marginBottom: 8,
-    letterSpacing: 0.5,
-  },
-
-  tagline: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: "#94A3B8",
-    letterSpacing: 0.2,
-  },
-
-  // Error Container
-  errorContainer: {
-    flex: 1,
-    backgroundColor: "#F8FAFC",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 32,
-  },
-
-  errorIcon: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: "#FEE2E2",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 24,
-  },
-
-  errorTitle: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#0F172A",
-    marginBottom: 12,
-    letterSpacing: 0.3,
-    textAlign: "center",
-  },
-
-  errorMessage: {
-    fontSize: 15,
-    fontWeight: "500",
-    color: "#64748B",
-    textAlign: "center",
-    lineHeight: 22,
-    maxWidth: 320,
-  },
-};
